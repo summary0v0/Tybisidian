@@ -1,0 +1,528 @@
+/* The content column, including wrapped lines, starts at the list owner's text. */
+.markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row {
+    box-sizing: border-box;
+    margin: 0 !important;
+    margin-inline-start: var(--tybi-inset, 1em) !important;
+    width: calc(100% - var(--tybi-inset, 1em)) !important;
+    min-width: 0 !important;
+    position: relative;
+    overflow: visible !important;
+    max-width: none !important;
+    padding: 0 14px !important;
+    text-indent: 0 !important;
+    background: var(--code-background, var(--background-secondary)) !important;
+    border: none !important;
+    border-inline: 1px solid var(--background-modifier-border) !important;
+    border-radius: 0 !important;
+    font-family: var(--font-monospace);
+    line-height: 1.55;
+    box-shadow: none !important;
+}
+.markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row::after {
+    content: "" !important;
+    position: absolute !important;
+    inset-block: -1px !important;
+    inset-inline-start: var(--tybi-guide-x, 0px) !important;
+    inline-size: var(--tybi-guide-w, 0px) !important;
+    height: auto !important;
+    background-image: var(--tybi-guide, none) !important;
+    pointer-events: none;
+}
+.markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row.tybi-top::after {
+    inset-block-start: -6px !important;
+}
+.markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row.tybi-bottom::after {
+    inset-block-end: -6px !important;
+}
+.markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row.tybi-top {
+    margin-top: 5px !important;
+    padding-block: 0 !important;
+    border-top: 1px solid var(--background-modifier-border) !important;
+    border-radius: 7px 7px 0 0 !important;
+}
+/* Keep a small clickable top edge, matching the closing fence. */
+.markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row.tybi-top:not(.tybi-raw) {
+    height: 11px !important;
+    min-height: 0 !important;
+    line-height: 10px !important;
+    font-size: 8px !important;
+}
+.markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-top .code-block-flair {
+    top: 6px !important;
+    right: 6px !important;
+    margin: 0 !important;
+    z-index: 3;
+    display: inline-grid;
+    place-items: center;
+    font-size: 0 !important;
+    line-height: 0;
+}
+/* Keep Obsidian's native copy action and SVG. Some languages use a text flair. */
+.tybi-top .code-block-flair:not(:has(svg)) > * {
+    display: none !important;
+}
+.tybi-top .code-block-flair:not(:has(svg))::before {
+    content: "";
+    width: var(--icon-s, 16px);
+    height: var(--icon-s, 16px);
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='14' height='14' rx='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4a2 2 0 0 1 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.tybi-top .code-block-flair svg {
+    width: var(--icon-s, 16px);
+    height: var(--icon-s, 16px);
+}
+.markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row.tybi-first {
+    padding-inline-end: 3em !important;
+}
+.markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row.tybi-bottom {
+    margin-bottom: 5px !important;
+    border-bottom: 1px solid var(--background-modifier-border) !important;
+    border-radius: 0 0 7px 7px !important;
+}
+.markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row.tybi-bottom:not(.tybi-raw) {
+    line-height: 10px;
+    font-size: 8px;
+    cursor: text;
+}
+.tybi-bottom:not(.tybi-raw), .tybi-bottom:not(.tybi-raw) span {
+    color: transparent !important;
+    font-size: 8px !important;
+}
+.tybi-language {
+    color: var(--text-muted);
+    font: 500 0.82em var(--font-monospace);
+    cursor: text;
+}
+.tybi-top:not(.tybi-raw) .tybi-language {
+    display: inline-block;
+    inline-size: 4rem;
+    block-size: 10px;
+    overflow: hidden;
+    color: transparent;
+    vertical-align: middle;
+}
+.tybi-focused .tybi-language { color: var(--text-accent); }
+.tybi-row .cm-indent::before, .tybi-row .cm-indent::after { display: none !important; }
+
+/* 仅限正文编辑器。按正文字号计算，标题级别不会改变间距 */
+.markdown-source-view.mod-cm6.is-live-preview:not(.cm-table-widget *)
+> .cm-editor.tybi-spacing
+> .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content {
+    --tybi-gap: calc(.8 * var(--font-text-size, 16px));
+    --tybi-table-before: calc(1.1 * var(--font-text-size, 16px));
+    --tybi-table-after: calc(1.2 * var(--font-text-size, 16px));
+
+    & > .cm-line.HyperMD-header:not(.HyperMD-list-line, .HyperMD-quote) {
+        padding-block: 0;
+        margin-block: 0;
+    }
+    & > .HyperMD-header > img.cm-widgetBuffer {
+        vertical-align: top;
+    }
+    /* 源文没有空行时只补一次，不改普通段内的软换行 */
+    & > .cm-line:not(.HyperMD-empty-line, .HyperMD-frontmatter) + .cm-line.HyperMD-header,
+    & > .HyperMD-header + .cm-line:not(.HyperMD-empty-line, .HyperMD-codeblock, .tybi-row) {
+        padding-block-start: var(--tybi-gap);
+    }
+    & > .cm-table-widget + .cm-line:not(.HyperMD-empty-line, .HyperMD-codeblock, .tybi-row) {
+        padding-block-start: var(--tybi-table-after);
+    }
+    & > .cm-line:not(.HyperMD-empty-line, .HyperMD-frontmatter) + .cm-table-widget {
+        margin-block-start: var(--tybi-table-before);
+    }
+
+    /* min-height 也覆盖表格前 br 被其他 CSS 隐藏的情况 */
+    & > .cm-line.tybi-paragraph-gap:not(.HyperMD-codeblock, .tybi-row, .HyperMD-list-line, .HyperMD-quote) {
+        --tybi-space: max(var(--tybi-gap), var(--tybi-before, 0px), var(--tybi-after, 0px));
+        min-height: calc(var(--tybi-space) * var(--tybi-share, 1));
+        line-height: calc(var(--tybi-space) * var(--tybi-share, 1));
+        padding-block: 0;
+        margin-block: 0;
+    }
+    & > .tybi-half-gap {
+        --tybi-share: .5;
+    }
+    & > .tybi-paragraph-gap:has(+ .cm-table-widget),
+    & > .tybi-half-gap:has(+ .tybi-half-gap + .cm-table-widget) {
+        --tybi-before: var(--tybi-table-before);
+    }
+    & > .cm-table-widget + .tybi-paragraph-gap,
+    & > .cm-table-widget + .tybi-half-gap + .tybi-half-gap {
+        --tybi-after: var(--tybi-table-after);
+    }
+}
+
+/* 表格铺满当前正文栏，浏览器按照单元格内容和可用空间计算列宽。 */
+.markdown-source-view.mod-cm6.is-live-preview:not(.cm-table-widget *)
+> .cm-editor.tybi-tables
+> .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content
+> .cm-table-widget:not(.is-loading) {
+    --tybi-stripe: var(--background-secondary);
+    --tybi-rule: var(--background-modifier-border);
+    .theme-light & {
+        --tybi-stripe: #f8f8f8;
+        --tybi-rule: #e6e6e6;
+    }
+    position: relative;
+    box-sizing: border-box;
+    width: var(--line-width, 100%) !important;
+    max-width: var(--max-width, 100%) !important;
+    margin-inline: var(--content-margin, auto) !important;
+    padding: 0;
+    overflow-x: auto;
+
+    & > .table-wrapper {
+        width: 100%;
+        margin-block: 0;
+    }
+    & > .table-wrapper > table.table-editor {
+        width: 100%;
+        margin-block: 0;
+        table-layout: auto;
+        border-collapse: collapse;
+        line-height: var(--line-height-normal, 1.5);
+    }
+    & > .table-wrapper > .table-editor > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+        padding: 6px 13px;
+        min-width: 0;
+        border: 1px solid var(--tybi-rule);
+        line-height: inherit;
+        vertical-align: middle;
+        white-space: normal;
+        word-break: normal;
+        background-color: var(--background-primary);
+    }
+    & > .table-wrapper > .table-editor > thead > tr > th,
+    & > .table-wrapper > .table-editor > tbody > tr:nth-child(even) > td {
+        background-color: var(--tybi-stripe);
+    }
+    & .table-cell-wrapper {
+        padding: 0;
+        height: auto;
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+    & .table-cell-wrapper :is(.cm-scroller, .cm-content) {
+        line-height: inherit;
+    }
+    /* 将原生拖动与增行增列按钮放进单元格留白，避免被滚动容器裁掉 */
+    & .table-col-drag-handle {
+        inset-inline-start: 0;
+        inset-block-end: calc(100% - 6px);
+        height: 6px;
+    }
+    & .table-row-drag-handle {
+        inset-inline-start: 0;
+        width: 8px;
+    }
+    & .table-row-btn {
+        top: calc(100% - 6px);
+        height: 6px;
+    }
+    & .table-col-btn {
+        inset-inline-start: calc(100% - 8px);
+        width: 8px;
+    }
+    & :is(.table-row-btn, .table-col-btn, .table-col-drag-handle) svg {
+        max-height: 100%;
+        max-width: 100%;
+    }
+}
+
+/* 源码模式与实时预览中的源码编辑共用所属列表项的正文起点。
+   保留原生制表符、参考线和可选中的空白，换行也对齐正文。 */
+.markdown-source-view.mod-cm6:not(.cm-table-widget *)
+> .cm-editor.tybi-list-blocks > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content
+> .cm-line:has(.tybi-source-indent):not(:has(+ .cm-lang-mermaid)) {
+    padding-inline-start: var(--tybi-list-indent) !important;
+    text-indent: calc(-1 * var(--tybi-list-indent)) !important;
+    & .tybi-source-indent {
+        display: inline-block;
+        inline-size: var(--tybi-list-indent);
+        text-indent: 0;
+        white-space: pre;
+        & :is(.cm-indent, .cm-indent-spacing):last-child {
+            display: inline-block;
+            min-inline-size: 0 !important;
+            inline-size: var(--tybi-indent-tail) !important;
+            tab-size: var(--tybi-indent-tail);
+            text-align: end;
+        }
+    }
+}
+
+/* 列表内只折起预览块前残留的缩进 */
+.markdown-source-view.mod-cm6.is-live-preview:not(.cm-table-widget *)
+> .cm-editor.tybi-list-blocks > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content {
+    & > .tybi-table-prefix:has(+ .tybi-list-table),
+    & > .tybi-fence-prefix:has(+ .tybi-fence-editor),
+    & > .HyperMD-codeblock-begin.HyperMD-list-line-nobullet:has(+ .cm-lang-mermaid) {
+        height: 0 !important;
+        min-height: 0 !important;
+        line-height: 0 !important;
+        margin-block: 0 !important;
+        padding-block: 0 !important;
+        font-size: var(--font-text-size);
+        background: transparent !important;
+        border: 0 !important;
+        overflow: hidden;
+    }
+    & > .tybi-list-table,
+    & > .HyperMD-codeblock-begin.HyperMD-list-line-nobullet + .cm-lang-mermaid {
+        position: relative;
+        box-sizing: border-box;
+        width: var(--line-width, 100%) !important;
+        max-width: var(--max-width, 100%) !important;
+        margin-inline: var(--content-margin, auto) !important;
+        padding: 0 0 0 var(--tybi-list-indent, 2em) !important;
+        background-image: var(--tybi-list-guides, none);
+    }
+    & > .HyperMD-codeblock-begin.HyperMD-list-line-nobullet + .cm-lang-mermaid {
+        padding-block: .85em .5em !important;
+        & .mermaid {
+            display: flex;
+            justify-content: safe center;
+            overflow-x: auto;
+        }
+        & .mermaid > svg {
+            max-width: 100%;
+            height: auto;
+        }
+        .theme-light & .pele-flowchart {
+            --pele-surface: #ececff;
+            --pele-border: #9370db;
+        }
+        & .pele-flowchart .pele-shape-rect > rect { rx: 0 !important; }
+    }
+    & > .tybi-list-table {
+        & .tybi-table-viewport {
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            padding: 0;
+            margin: 0;
+        }
+        & .tybi-table-viewport > :is(div, .el-table),
+        & .tybi-table-viewport table {
+            margin: 0 !important;
+            padding: 0;
+            width: 100% !important;
+            max-width: none !important;
+        }
+        & .tybi-table-viewport table {
+            border-collapse: collapse;
+            table-layout: auto;
+            line-height: var(--line-height-normal);
+        }
+        & :is(th, td) {
+            position: relative;
+            vertical-align: middle;
+            padding: .35em .64em;
+            border: 1px solid var(--background-modifier-border);
+            white-space: normal;
+            word-break: normal;
+            overflow-wrap: break-word;
+            cursor: text;
+            min-width: 0;
+            background-color: var(--background-primary);
+        }
+        & :is(th, tr:nth-child(even) > td) { background-color: var(--background-secondary); }
+        .theme-light & :is(th, tr:nth-child(even) > td) { background-color: #f8f8f8; }
+        & th { font-weight: var(--font-bold, 700); }
+        & .tybi-cell-editor {
+            position: absolute;
+            inset: 0 0 auto;
+            z-index: 3;
+            width: 100%;
+            field-sizing: content;
+            min-height: 100%;
+            height: auto;
+            max-height: min(36vh, 14em);
+            box-sizing: border-box;
+            resize: none;
+            overflow-wrap: anywhere;
+            padding: .35em .64em;
+            background: var(--background-primary);
+            color: var(--text-normal);
+            font: inherit;
+            text-align: inherit;
+            border: none;
+            border-radius: 0;
+            outline: none;
+            box-shadow: inset 0 0 0 2px var(--interactive-accent);
+        }
+        & :is(td, th).tybi-selected {
+            --edge: var(--interactive-accent);
+            background: color-mix(in srgb, var(--interactive-accent) 12%, var(--background-primary)) !important;
+            box-shadow: inset var(--sel-l, 0px) 0 var(--edge), inset var(--sel-r, 0px) 0 var(--edge),
+                inset 0 var(--sel-t, 0px) var(--edge), inset 0 var(--sel-b, 0px) var(--edge);
+            &.tybi-top-edge { --sel-t: 2px; }
+            &.tybi-bottom-edge { --sel-b: -2px; }
+            &.tybi-left-edge { --sel-l: 2px; }
+            &.tybi-right-edge { --sel-r: -2px; }
+        }
+        &:focus { outline: none; }
+        & .tybi-table-fallback { white-space: pre; }
+    }
+    & > .cm-line.tybi-list-table-gap {
+        --tybi-table-gap: .75em;
+        line-height: var(--tybi-table-gap);
+        min-height: var(--tybi-table-gap);
+        padding-block: 0;
+    }
+    & > .tybi-list-table + .cm-line.tybi-list-table-gap { --tybi-table-gap: .45em; }
+    /* 表头上方 Markdown 所需的空行也延续同一组层级线 */
+    & > .tybi-list-table-gap:not(:has(.cm-indent)) + .tybi-table-prefix + .tybi-list-table {
+        /* 覆盖编辑器给不可编辑块强制设置的绘制裁剪 */
+        contain: none !important;
+        &::before {
+            content: "";
+            position: absolute;
+            inset: -.75em 0 100%;
+            pointer-events: none;
+            background-image: var(--tybi-list-guides, none);
+        }
+    }
+    & > .tybi-list-table:has(+ .cm-line:not(.tybi-list-table-gap)) { padding-block-end: .45em !important; }
+    & > .cm-line:not(.tybi-list-table-gap) + .tybi-table-prefix + .tybi-list-table {
+        padding-block-start: .75em !important;
+    }
+}
+
+.tybi-grid-bar {
+    position: fixed;
+    z-index: var(--layer-popover, 30);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    border-radius: 7px;
+    border: 1px solid var(--background-modifier-border);
+    background: var(--background-primary);
+    padding: 2px 3px;
+    box-shadow: var(--shadow-s, 0 2px 7px #0002);
+    max-width: calc(100vw - 12px);
+    overflow-x: auto;
+    user-select: none;
+    & .tybi-grid-count {
+        font: 12px var(--font-interface);
+        font-variant-numeric: tabular-nums;
+        color: var(--text-muted);
+        white-space: nowrap;
+        margin-inline: 5px;
+    }
+    & .tybi-grid-group {
+        display: flex;
+        gap: 1px;
+        padding-inline-start: 3px;
+        border-inline-start: 1px solid var(--background-modifier-border);
+    }
+    & button.clickable-icon {
+        width: 26px;
+        height: 25px;
+        padding: 4px;
+        color: var(--text-muted);
+        border-radius: 4px;
+        & svg { width: 17px; height: 17px; }
+        &:disabled { opacity: .35; cursor: default; }
+        &.is-active, &:hover:not(:disabled) { color: var(--text-accent); background: var(--background-modifier-hover); }
+        &[data-action^="delete"]:hover:not(:disabled) { color: var(--text-error); }
+    }
+}
+
+/* A separate CodeMirror document owns the code. Keep its scroll area and
+   whitespace independent of the surrounding Markdown editor. */
+.markdown-source-view.mod-cm6 .cm-content > .tybi-fence-editor {
+    box-sizing: border-box;
+    width: var(--line-width, 100%) !important;
+    max-width: var(--max-width, 100%) !important;
+    margin-inline: var(--content-margin, auto) !important;
+    padding: .35em 0 .5em var(--tybi-list-indent, 0px) !important;
+    background-image: var(--tybi-list-guides, none);
+    white-space: normal;
+    cursor: default;
+    & .tybi-fence-panel {
+        min-width: 0;
+        position: relative;
+        border: 1px solid var(--background-modifier-border);
+        border-radius: 5px;
+        background-color: var(--background-primary);
+        overflow: hidden;
+    }
+    & .tybi-fence-input {
+        background: var(--code-background, var(--background-secondary));
+        cursor: text;
+    }
+    & .tybi-fence-input .cm-editor {
+        height: auto;
+        background: transparent;
+        outline: none;
+        color: var(--code-normal, var(--text-normal));
+        font: var(--code-size, .9em)/1.55 var(--font-monospace);
+    }
+    & .tybi-fence-input .cm-scroller {
+        padding: 0 !important;
+        margin: 0 !important;
+        font: inherit;
+        max-height: 55vh;
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+    & .tybi-fence-input .cm-content {
+        width: auto !important;
+        max-width: none !important;
+        min-width: 100%;
+        box-sizing: border-box;
+        font: inherit;
+        padding: 9px 14px !important;
+        margin: 0 !important;
+        white-space: pre;
+        caret-color: var(--text-normal);
+    }
+    & .tybi-fence-input .cm-line {
+        width: auto !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        text-indent: 0 !important;
+        line-height: inherit;
+        font: inherit;
+    }
+    & .tybi-fence-controls {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+        padding: 4px 7px;
+        border-top: 1px solid var(--background-modifier-border);
+        background: var(--background-primary);
+    }
+    & .tybi-fence-controls input {
+        height: 1.8em;
+        font: .75em var(--font-monospace);
+        width: min(12em, 55%);
+        text-align: center;
+        background: var(--background-secondary);
+        box-shadow: none;
+    }
+    & .tybi-fence-preview:not([hidden]) {
+        padding: 0 12px 14px;
+        overflow-x: auto;
+        min-height: 2em;
+    }
+    & .tybi-fence-preview .mermaid {
+        display: flex;
+        justify-content: safe center;
+        margin: 0;
+    }
+    & .tybi-fence-preview svg { max-width: 100%; height: auto; }
+    .theme-light & .pele-flowchart { --pele-surface: #ececff; --pele-border: #9370db; }
+    & .pele-flowchart .pele-shape-rect > rect { rx: 0 !important; }
+    & .token:is(.string, .text) { color: var(--code-string); }
+    & .token.keyword { color: var(--code-keyword); }
+    & .token:is(.arrow, .operator) { color: var(--code-operator); }
+    & .token.comment { color: var(--code-comment); }
+    & .token.function { color: var(--code-function); }
+    .theme-light & .token:is(.text, .string) { color: #098332; }
+    .theme-light & .token.keyword { color: #a421b6; }
+    .theme-light & .token.arrow { color: #c03b39; }
+}

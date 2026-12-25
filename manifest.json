@@ -1,0 +1,9 @@
+{
+  "id": "tybisidian",
+  "name": "Tybisidian",
+  "version": "1.0.0",
+  "minAppVersion": "1.13.4",
+  "description": "Edit tables, code blocks and Mermaid diagrams inside lists in Live Preview while preserving Markdown indentation.",
+  "author": "Summer",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,11 @@
+/main.js
+/data.json
+/.obsidian/
+.env*
+node_modules/
+*.log
+*.map
+*.pem
+*.key
+*.pfx
+.DS_Store
