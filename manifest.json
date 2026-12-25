@@ -1,9 +1,9 @@
 {
   "id": "tybisidian",
   "name": "typodian",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.13.4",
-  "description": "Edit tables, code blocks and Mermaid diagrams inside lists in Live Preview while preserving Markdown indentation.",
+  "description": "Edit tables, code blocks and Mermaid diagrams in lists while keeping Markdown indentation. 在列表中直接编辑表格、代码块和 Mermaid 图表，自动保留 Markdown 缩进。 Supports English and Simplified Chinese.",
   "author": "Summer",
   "isDesktopOnly": false
 }

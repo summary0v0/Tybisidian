@@ -1,6 +1,8 @@
 # typodian
 
-Edit a table or a Mermaid diagram under a list item without managing the indentation on every line. typodian adds in-place editing to Obsidian's Live Preview. Your notes stay in Markdown.
+Edit tables, code blocks and Mermaid diagrams inside lists in Obsidian Live Preview. typodian preserves Markdown indentation and adjusts column widths to fit the content. The interface follows your Obsidian language setting and supports English and Simplified Chinese.
+
+在 Obsidian 实时预览中，直接编辑列表里的表格、代码块和 Mermaid 图表。typodian 自动保留 Markdown 缩进，表格列宽随内容调整。界面跟随 Obsidian 的语言设置，支持简体中文和英语。
 
 [简体中文](#简体中文)
 
