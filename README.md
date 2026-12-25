@@ -1,6 +1,6 @@
-# Tybisidian
+# typodian
 
-Edit a table or a Mermaid diagram under a list item without managing the indentation on every line. Tybisidian adds in-place editing to Obsidian's Live Preview. Your notes stay in Markdown.
+Edit a table or a Mermaid diagram under a list item without managing the indentation on every line. typodian adds in-place editing to Obsidian's Live Preview. Your notes stay in Markdown.
 
 [简体中文](#简体中文)
 
@@ -44,13 +44,13 @@ Click the upper half of a paragraph gap to move to the preceding paragraph, or t
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/summary0v0/Tybisidian/releases/latest).
 2. Put the three files in `.obsidian/plugins/tybisidian/` inside your vault.
-3. Reload Obsidian, enable **Tybisidian** in Community plugins, and use Live Preview.
+3. Reload Obsidian, enable **typodian** in Community plugins, and use Live Preview.
 
 The plugin is designed for unordered lists. Use Source mode for unusual Markdown, unfinished fences or tables with inconsistent column counts. The native table toolbar depends on Obsidian's editor internals and may vary by version. Desktop testing used Windows. Mobile interaction has not been verified.
 
 ## Privacy
 
-Tybisidian edits the open document and saves its preferences in the standard plugin settings file. It sends no analytics, requires no API keys and makes no network requests of its own. It uses Obsidian's Markdown renderer, so links, embeds and third-party renderers follow your existing vault settings.
+typodian edits the open document and saves its preferences in the standard plugin settings file. It sends no analytics, requires no API keys and makes no network requests of its own. It uses Obsidian's Markdown renderer, so links, embeds and third-party renderers follow your existing vault settings.
 
 ## Development
 
@@ -75,4 +75,4 @@ The build combines the modules in a fixed order. Obsidian provides the editor li
 
 ## License and credits
 
-[MIT](./LICENSE). Paragraph spacing and table styling draw on ParaFlow by flovst. Tybisidian runs independently.
+[MIT](./LICENSE). Paragraph spacing and table styling draw on ParaFlow by flovst. typodian runs independently.

@@ -25,7 +25,7 @@ class TybisidianSettings extends PluginSettingTab {
                     } catch (error) {
                         toggle.setValue(plugin.settings[key]);
                         console.error("tybisidian", error);
-                        new Notice(name + labelForUI(" could not be updated. Reload Tybisidian.", "设置未能完成更新，请重新加载 tybisidian。"));
+                        new Notice(name + labelForUI(" could not be updated. Reload " + plugin.manifest.name + ".", "设置未能完成更新，请重新加载 " + plugin.manifest.name + "。"));
                     } finally {
                         toggle.setDisabled(false);
                     }
