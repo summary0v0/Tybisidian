@@ -1,9 +1,9 @@
 {
   "id": "tybisidian",
   "name": "typodian",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "minAppVersion": "1.13.4",
-  "description": "Edit tables, code blocks and Mermaid diagrams in lists while keeping Markdown indentation. 在列表中直接编辑表格、代码块和 Mermaid 图表，自动保留 Markdown 缩进。 Supports English and Simplified Chinese.",
+  "description": "Bring Typora-style editing to Obsidian. Edit tables and code in place with live Mermaid previews. 让 Obsidian 的编辑体验更接近 Typora。直接编辑表格和代码块，实时预览 Mermaid 图表。 Supports English and Simplified Chinese.",
   "author": "Summer",
   "isDesktopOnly": false
 }

@@ -1,10 +1,12 @@
 # typodian
 
-Edit tables, code blocks and Mermaid diagrams inside lists in Obsidian Live Preview. typodian preserves Markdown indentation and adjusts column widths to fit the content. The interface follows your Obsidian language setting and supports English and Simplified Chinese.
+**typodian brings Typora-style editing to Obsidian Live Preview.** Click a table cell to edit it, or click a Mermaid diagram to open its code directly above the live preview. Inside a list, typodian keeps each block aligned with its list item and preserves the Markdown indentation.
 
-在 Obsidian 实时预览中，直接编辑列表里的表格、代码块和 Mermaid 图表。typodian 自动保留 Markdown 缩进，表格列宽随内容调整。界面跟随 Obsidian 的语言设置，支持简体中文和英语。
+**typodian 让 Obsidian 的实时预览更像 Typora。** 点击单元格就能改表格，点击 Mermaid 图就能在图上方编辑代码、在下方实时看效果。即使在嵌套列表里，表格和代码块也会自动对齐所属列表项的正文，编辑时无需逐行调整缩进。
 
-[简体中文](#简体中文)
+[Install in Obsidian](https://community.obsidian.md/plugins/tybisidian) · [简体中文使用说明](#简体中文)
+
+The interface follows your Obsidian language setting and supports English and Simplified Chinese. 界面跟随 Obsidian 的语言设置，支持英语和简体中文。
 
 ## Try it
 
@@ -68,7 +70,7 @@ The build combines the modules in a fixed order. Obsidian provides the editor li
 
 ## 简体中文
 
-在 Obsidian 的实时预览中，点击列表里的表格、代码块或 Mermaid 图即可原位编辑。插件自动保留列表缩进，源码模式仍可直接编辑 Markdown。
+在 Obsidian 社区插件中搜索 typodian，安装并启用后切换到实时预览。想直接修改 Markdown 时，仍可切换到源码模式。
 
 - 右键单击列表项，选择「插入表格」。悬停显示行列操作和对齐工具。拖选多个单元格后可与电子表格互相复制粘贴。末格按 Tab 新增一行，Shift+Enter 在格内换行。
 - 点击代码块或图表，在独立编辑区里输入。下方可修改语言，Mermaid 图随输入更新。更改实时写入笔记，按 Esc 或点击外部收起。
