@@ -41,3 +41,48 @@ test("a mixed tab and space prefix round-trips without losing inner indentation"
     assert.equal(ctx.writeFence(m,m.body,m.language), text);
     assert.equal(ctx.writeFence(m,m.body+"\n   B --> C",m.language), text.replace("A --> B","A --> B\n\t\t\t   B --> C"));
 });
+
+vm.runInNewContext(file("list-blocks").split("function measureListBlock")[0], ctx);
+
+test("guide scale follows zoom independently in each window and cleans up on unload", () => {
+    const events = {};
+    const createWindow = devicePixelRatio => {
+        const props = new Map();
+        const style = {
+            getPropertyValue: name => props.get(name),
+            setProperty: (name, value) => props.set(name, value),
+            removeProperty: name => props.delete(name)
+        };
+        return {
+            document: { body: { style } }, devicePixelRatio,
+            addEventListener(type, fn) { this[type] = fn; },
+            removeEventListener(type, fn) { assert.equal(this[type], fn); delete this[type]; },
+            pixel: () => style.getPropertyValue("--tybi-device-pixel")
+        };
+    };
+    const main = createWindow(1.25), popup = createWindow(2);
+    const containerEl = { ownerDocument: { defaultView: main } };
+    const workspace = { containerEl, iterateAllLeaves: f => f({ view: { containerEl } }),
+        on: (name, fn) => { events[name] = fn; } };
+    let unload;
+    ctx.registerGuideScale({ app: { workspace }, registerEvent() {}, register(fn) { unload = fn; } });
+    events["window-open"](null, popup);
+    assert.equal(main.pixel(), "0.8px");
+    assert.equal(popup.pixel(), "0.5px");
+    main.devicePixelRatio = 1.6431677341461182;
+    main.resize();
+    assert.equal(Math.round(1 / parseFloat(main.pixel())), 2);
+    assert.equal(popup.pixel(), "0.5px");
+    events["window-close"](null, popup);
+    assert.equal(popup.resize, undefined);
+    assert.equal(popup.pixel(), undefined);
+    unload();
+    assert.equal(main.resize, undefined);
+    assert.equal(main.pixel(), undefined);
+});
+
+test("guide gradients share the CSS width and keep native width as a fallback", () => {
+    const guide = ctx.guideGradient(20, 0.608581, "var(--indentation-guide-color)");
+    assert.equal(guide.split("calc(20px + var(--tybi-guide-width, 0.608581px))").length, 3);
+    assert.ok(guide.includes("var(--indentation-guide-color) 20px"));
+});

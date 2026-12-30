@@ -1,9 +1,32 @@
+/* Use one physical pixel grid for native borders and painted guides. */
+.markdown-source-view.mod-cm6 > .cm-editor.tybi-list-blocks,
+.markdown-preview-view.markdown-rendered.show-indentation-guide {
+    --tybi-guide-width: var(--indentation-guide-width, 1px);
+    @supports (width: round(nearest, 1px, 1px)) {
+        --tybi-guide-width: round(nearest, var(--indentation-guide-width, 1px), var(--tybi-device-pixel, 1px));
+    }
+}
+.markdown-source-view.mod-cm6 > .cm-editor.tybi-list-blocks .cm-line .cm-indent::before,
+.markdown-preview-view.markdown-rendered.show-indentation-guide li > :is(ul, ol)::before {
+    border-inline-end-width: var(--tybi-guide-width);
+}
+
+/* Center diagrams that fit while keeping the left edge of wide diagrams reachable. */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .mermaid {
+    display: flex;
+    justify-content: safe center;
+    overflow-x: auto;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .mermaid > svg {
+    flex-shrink: 0;
+}
+
 /* The content column, including wrapped lines, starts at the list owner's text. */
 .markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row {
     box-sizing: border-box;
     margin: 0 !important;
     margin-inline-start: var(--tybi-inset, 1em) !important;
-    width: calc(100% - var(--tybi-inset, 1em)) !important;
+    width: var(--tybi-size, calc(100% - var(--tybi-inset, 1em))) !important;
     min-width: 0 !important;
     position: relative;
     overflow: visible !important;
@@ -25,7 +48,9 @@
     inset-inline-start: var(--tybi-guide-x, 0px) !important;
     inline-size: var(--tybi-guide-w, 0px) !important;
     height: auto !important;
-    background-image: var(--tybi-guide, none) !important;
+    display: block !important;
+    opacity: 1 !important;
+    background: var(--tybi-guide, none) !important;
     pointer-events: none;
 }
 .markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row.tybi-top::after {
@@ -255,6 +280,17 @@
 /* 列表内只折起预览块前残留的缩进 */
 .markdown-source-view.mod-cm6.is-live-preview:not(.cm-table-widget *)
 > .cm-editor.tybi-list-blocks > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content {
+    /* 图片续行末尾不足一级的空格没有原生引导线，扣除空格自带的列表内边距 */
+    & > .HyperMD-list-line-nobullet:has(> .image-embed)
+    > .cm-hmd-list-indent > .cm-indent-spacing:last-child::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        margin-inline-start: calc(var(--indentation-guide-editing-indent) - var(--list-indent-editing) - var(--list-marker-space));
+        inline-size: 1px;
+        border-inline-end: var(--tybi-guide-width) solid var(--indentation-guide-color);
+        pointer-events: none;
+    }
     & > .tybi-table-prefix:has(+ .tybi-list-table),
     & > .tybi-fence-prefix:has(+ .tybi-fence-editor),
     & > .HyperMD-codeblock-begin.HyperMD-list-line-nobullet:has(+ .cm-lang-mermaid) {
@@ -280,11 +316,6 @@
     }
     & > .HyperMD-codeblock-begin.HyperMD-list-line-nobullet + .cm-lang-mermaid {
         padding-block: .85em .5em !important;
-        & .mermaid {
-            display: flex;
-            justify-content: safe center;
-            overflow-x: auto;
-        }
         & .mermaid > svg {
             max-width: 100%;
             height: auto;
@@ -510,8 +541,6 @@
         min-height: 2em;
     }
     & .tybi-fence-preview .mermaid {
-        display: flex;
-        justify-content: safe center;
         margin: 0;
     }
     & .tybi-fence-preview svg { max-width: 100%; height: auto; }

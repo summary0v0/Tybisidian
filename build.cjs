@@ -15,6 +15,7 @@ ${source}
 module.exports = class Tybisidian extends Plugin {
     async onload() {
         this.settings = { paragraphSpacing: true, tableStyle: true, listBlocks: true, ...await this.loadData() };
+        registerGuideScale(this);
         this.layoutExtensions = [];
         this.configureLayout();
         this.codeExtensions = [fenceEditorExtension(this.app), codeFrameExtension(), listCodeExtension()];

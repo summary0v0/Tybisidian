@@ -125,9 +125,7 @@ function measureFrame(view, row, win) {
             px(guide.marginInlineStart) + px(guide.width) -
             (guide.boxSizing === "border-box" ? thickness : 0);
         if (start < 0 || start + thickness > (x - origin) / scale) continue;
-        gradients.push("linear-gradient(to right,transparent " + start + "px," +
-            guide.borderInlineEndColor + " " + start + "px " + (start + thickness) +
-            "px,transparent " + (start + thickness) + "px)");
+        gradients.push(guideGradient(start, thickness, guide.borderInlineEndColor));
     }
     if (gradients.length) {
         values.image = gradients.join(",");

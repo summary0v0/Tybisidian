@@ -1,7 +1,7 @@
 {
   "id": "tybisidian",
   "name": "typodian",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "minAppVersion": "1.13.4",
   "description": "Bring Typora-style editing to Obsidian. Edit tables and code in place with live Mermaid previews. 让 Obsidian 的编辑体验更接近 Typora。直接编辑表格和代码块，实时预览 Mermaid 图表。 Supports English and Simplified Chinese.",
   "author": "Summer",

@@ -40,6 +40,10 @@ Paste the following example into a note, switch to **Live Preview**, then click 
 
 Click a fenced code block or Mermaid diagram to open a dedicated code editor. Indent, select all, paste and undo inside the block. Edit the language in the field below the code. Mermaid updates below the editor as you type. Changes are written to the note while you edit. Click outside or press **Esc** to close.
 
+### List guides and diagrams
+
+In Live Preview, images on indented continuation lines keep the guide below the list bullet. Lists, images, code blocks, tables and Mermaid diagrams share the theme’s guide width, rounded to the nearest screen pixel. Diagrams are centered in Live Preview and Reading view. No separate CSS snippet is needed.
+
 ### Spacing
 
 Click the upper half of a paragraph gap to move to the preceding paragraph, or the lower half to move to the following one. Settings let you adjust paragraph spacing, table layout and list block handling independently.
@@ -73,6 +77,7 @@ The build combines the modules in a fixed order. Obsidian provides the editor li
 在 Obsidian 社区插件中搜索 typodian，安装并启用后切换到实时预览。想直接修改 Markdown 时，仍可切换到源码模式。
 
 - 右键单击列表项，选择「插入表格」。悬停显示行列操作和对齐工具。拖选多个单元格后可与电子表格互相复制粘贴。末格按 Tab 新增一行，Shift+Enter 在格内换行。
+- 实时预览中，列表内的图片保留原有缩进，图片、表格、代码块和 Mermaid 图的引导线与列表同宽。实时预览和阅读视图中的 Mermaid 图自动居中，无需另装 CSS 片段。
 - 点击代码块或图表，在独立编辑区里输入。下方可修改语言，Mermaid 图随输入更新。更改实时写入笔记，按 Esc 或点击外部收起。
 - 点击段间留白的上半部或下半部可分别定位到前段末尾或后段开头。列宽随内容和窗口自动调整，不添加额外标记。
 - 手动安装时，从[最新版本](https://github.com/summary0v0/Tybisidian/releases/latest)下载三个发布文件，放入库内的 `.obsidian/plugins/tybisidian/` 目录，重载 Obsidian 后启用插件。

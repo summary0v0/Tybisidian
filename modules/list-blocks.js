@@ -1,3 +1,38 @@
+// Chromium rounds borders down to device pixels but gradients keep the CSS width.
+// Supply the window's pixel size so both paths can round to the nearest pixel.
+function registerGuideScale(plugin) {
+    const windows = new Map();
+    const attach = win => {
+        if (!win || windows.has(win)) return;
+        const style = win.document.body.style;
+        const update = () => {
+            const pixel = 1 / (win.devicePixelRatio || 1) + "px";
+            if (style.getPropertyValue("--tybi-device-pixel") !== pixel)
+                style.setProperty("--tybi-device-pixel", pixel);
+        };
+        update();
+        win.addEventListener("resize", update);
+        windows.set(win, () => {
+            win.removeEventListener("resize", update);
+            style.removeProperty("--tybi-device-pixel");
+            windows.delete(win);
+        });
+    };
+    const workspace = plugin.app.workspace;
+    attach(workspace.containerEl.ownerDocument.defaultView);
+    workspace.iterateAllLeaves(leaf => attach(leaf.view.containerEl.ownerDocument.defaultView));
+    plugin.registerEvent(workspace.on("window-open", (_, win) => attach(win)));
+    plugin.registerEvent(workspace.on("window-close", (_, win) => windows.get(win)?.()));
+    plugin.register(() => windows.forEach(detach => detach()));
+}
+
+function guideGradient(left, thickness, color) {
+    const start = left + "px";
+    const end = "calc(" + start + " + var(--tybi-guide-width, " + thickness + "px))";
+    return "linear-gradient(to right, transparent " + start + ", " + color +
+        " " + start + " " + end + ", transparent " + end + ")";
+}
+
 // Measure native list prefixes. The closest preceding item can be a child of the
 // owner, so resolve the parent by Markdown indentation before reading its caret.
 function measureListBlock(view, prefix, block) {
@@ -16,8 +51,7 @@ function measureListBlock(view, prefix, block) {
     const addGuide = (left, thickness, color) => {
         if (!thickness || left < 0 || positions.some(pos => Math.abs(pos - left) < 3)) return;
         positions.push(left);
-        guides.push("linear-gradient(to right, transparent " + left + "px," + color +
-            " " + left + "px " + (left + thickness) + "px, transparent " + (left + thickness) + "px)");
+        guides.push(guideGradient(left, thickness, color));
     };
     for (const span of prefix.querySelectorAll(".cm-indent")) {
         const style = root.ownerDocument.defaultView.getComputedStyle(span, "::before");
