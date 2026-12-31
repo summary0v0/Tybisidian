@@ -86,3 +86,32 @@ test("guide gradients share the CSS width and keep native width as a fallback", 
     assert.equal(guide.split("calc(20px + var(--tybi-guide-width, 0.608581px))").length, 3);
     assert.ok(guide.includes("var(--indentation-guide-color) 20px"));
 });
+
+test("code frames follow the owner column and draw ancestor and bullet guides once", () => {
+    const win = { getComputedStyle: el => el.style };
+    const root = { style: {}, getBoundingClientRect: () => ({left: 500, right: 1500}) };
+    const indent = { style: {borderInlineEndWidth: "1px", marginInlineStart: "20px", width: "1px",
+        borderInlineEndColor: "gray"}, getBoundingClientRect: () => ({left: 560}) };
+    const owner = { ownerDocument: { defaultView: win }, nodeType: 1, closest: () => owner,
+        style: {getPropertyValue: () => "1px"}, getBoundingClientRect: () => ({right: 1440}),
+        querySelectorAll: () => [indent], querySelector: () => ({getBoundingClientRect: () => ({left: 625, right: 635})}) };
+    const row = {dataset: {tybiAnchor: "42"}, style: {borderLeftWidth: "1px"}};
+    let enabled = true;
+    const view = {contentDOM: root, viewport: {from: 0, to: 100}, scaleX: 1,
+        state: {field: () => ({app: {vault: {getConfig: () => enabled}}})},
+        domAtPos: () => ({node: owner}), coordsAtPos: () => ({left: 645})};
+    const code = file("code-frame");
+    const local = {...ctx, editorInfoField: {}};
+    vm.runInNewContext(code.slice(code.indexOf("function measureFrame"), code.indexOf("const layout =")), local);
+    const result = local.measureFrame(view, row, win);
+    assert.equal(result.x, "145px");
+    assert.equal(result.size, "795px");
+    assert.equal(result.left, "-146px");
+    assert.equal(result.image.split("linear-gradient").length - 1, 2);
+    assert.ok(result.image.includes("81px") && result.image.includes("129.5px"));
+    const fullTab = {...indent, getBoundingClientRect: () => ({left: 608})};
+    owner.querySelectorAll = () => [indent, fullTab];
+    assert.equal(local.measureFrame(view, row, win).image.split("linear-gradient").length - 1, 2);
+    enabled = false;
+    assert.equal(local.measureFrame(view, row, win).image, "none");
+});

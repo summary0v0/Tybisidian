@@ -33,6 +33,35 @@ function guideGradient(left, thickness, color) {
         " " + start + " " + end + ", transparent " + end + ")";
 }
 
+// A frame hides its whitespace, so it uses the owner for both the ancestor
+// indents and the bullet. Tables and diagrams retain their own native prefix.
+function listGuideImage(prefix, row, origin, scale, limit = Infinity) {
+    const win = prefix.ownerDocument.defaultView;
+    const guides = [], positions = [];
+    const addGuide = (left, thickness, color) => {
+        if (!thickness || left < 0 || left + thickness > limit || positions.some(pos => Math.abs(pos - left) < 3)) return;
+        positions.push(left);
+        guides.push(guideGradient(left, thickness, color));
+    };
+    for (const span of prefix.querySelectorAll(".cm-indent")) {
+        const style = win.getComputedStyle(span, "::before");
+        const thickness = parseFloat(style.borderInlineEndWidth);
+        if (!thickness || style.content === "none" || style.display === "none") continue;
+        const left = (span.getBoundingClientRect().left - origin) / scale +
+            (parseFloat(style.marginInlineStart) || 0) + (parseFloat(style.width) || 0) -
+            (style.boxSizing === "border-box" ? thickness : 0);
+        addGuide(left, thickness, style.borderInlineEndColor);
+    }
+    const bullet = row?.querySelector(".list-bullet")?.getBoundingClientRect();
+    if (bullet) {
+        const css = win.getComputedStyle(row);
+        const thickness = parseFloat(css.getPropertyValue("--indentation-guide-width"));
+        addGuide(((bullet.left + bullet.right) / 2 - origin) / scale - thickness / 2,
+            thickness, "var(--indentation-guide-color)");
+    }
+    return guides.join(",") || "none";
+}
+
 // Measure native list prefixes. The closest preceding item can be a child of the
 // owner, so resolve the parent by Markdown indentation before reading its caret.
 function measureListBlock(view, prefix, block) {
@@ -47,36 +76,11 @@ function measureListBlock(view, prefix, block) {
     const indent = prefix.querySelector(".cm-hmd-list-indent");
     let start = x > rect.left && x < rect.right ? x : indent?.getBoundingClientRect().right;
     if (!(start > rect.left && start < rect.right)) start = rect.left + Math.min(48, rect.width / 4);
-    const guides = [], positions = [];
-    const addGuide = (left, thickness, color) => {
-        if (!thickness || left < 0 || positions.some(pos => Math.abs(pos - left) < 3)) return;
-        positions.push(left);
-        guides.push(guideGradient(left, thickness, color));
-    };
-    for (const span of prefix.querySelectorAll(".cm-indent")) {
-        const style = root.ownerDocument.defaultView.getComputedStyle(span, "::before");
-        const thickness = parseFloat(style.borderInlineEndWidth);
-        if (!thickness || style.content === "none" || style.display === "none") continue;
-        const left = (span.getBoundingClientRect().left - rect.left) / scale +
-            (parseFloat(style.marginInlineStart) || 0) + (parseFloat(style.width) || 0) -
-            (style.boxSizing === "border-box" ? thickness : 0);
-        addGuide(left, thickness, style.borderInlineEndColor);
-    }
-    // A partial indent (or a compact table) has no native guide under its
-    // own bullet. Continue that level without duplicating full-tab guides.
-    if (prefix.querySelector(".cm-indent, .cm-indent-spacing") &&
-        anchor >= view.viewport.from && anchor <= view.viewport.to) {
-        const { node } = view.domAtPos(anchor);
-        const row = (node.nodeType === 1 ? node : node.parentElement)?.closest(".cm-line");
-        const bullet = row?.querySelector(".list-bullet")?.getBoundingClientRect();
-        if (bullet) {
-            const css = root.ownerDocument.defaultView.getComputedStyle(row);
-            const thickness = parseFloat(css.getPropertyValue("--indentation-guide-width"));
-            addGuide(((bullet.left + bullet.right) / 2 - rect.left) / scale - thickness / 2,
-                thickness, "var(--indentation-guide-color)");
-        }
-    }
-    return { block, indent: (start - rect.left) / scale + "px", guides: guides.join(",") || "none" };
+    const point = prefix.querySelector(".cm-indent, .cm-indent-spacing") &&
+        anchor >= view.viewport.from && anchor <= view.viewport.to ? view.domAtPos(anchor).node : null;
+    const row = (point?.nodeType === 1 ? point : point?.parentElement)?.closest(".cm-line");
+    const guides = listGuideImage(prefix, row, rect.left, scale);
+    return { block, indent: (start - rect.left) / scale + "px", guides };
 }
 
 const listBlockLayout = ViewPlugin.define(view => {

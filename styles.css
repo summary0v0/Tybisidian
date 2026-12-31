@@ -21,11 +21,11 @@
     flex-shrink: 0;
 }
 
-/* The content column, including wrapped lines, starts at the list owner's text. */
-.markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row {
+/* Keep measured frame edges ahead of theme rules that center readable-width rows. */
+.markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row[data-tybi-depth] {
     box-sizing: border-box;
-    margin: 0 !important;
-    margin-inline-start: var(--tybi-inset, 1em) !important;
+    margin-block: 0 !important;
+    margin-inline: var(--tybi-inset, 1em) 0 !important;
     width: var(--tybi-size, calc(100% - var(--tybi-inset, 1em))) !important;
     min-width: 0 !important;
     position: relative;
@@ -44,7 +44,7 @@
 .markdown-source-view.mod-cm6 .cm-editor .cm-content > .cm-line.tybi-row::after {
     content: "" !important;
     position: absolute !important;
-    inset-block: -1px !important;
+    inset-block: 0 !important;
     inset-inline-start: var(--tybi-guide-x, 0px) !important;
     inline-size: var(--tybi-guide-w, 0px) !important;
     height: auto !important;

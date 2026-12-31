@@ -116,19 +116,10 @@ function measureFrame(view, row, win) {
     if (!Number.isFinite(x) || x <= origin || right <= x) return;
     const values = { x: (x - origin) / scale + "px", size: (right - x) / scale + "px",
         image: "none", width: "0px", left: "0px" };
-    const gradients = [];
-    for (const indent of owner.querySelectorAll(".cm-indent")) {
-        const guide = win.getComputedStyle(indent, "::before");
-        const thickness = px(guide.borderInlineEndWidth);
-        if (!thickness || guide.display === "none" || guide.content === "none") continue;
-        const start = (indent.getBoundingClientRect().left - origin) / scale +
-            px(guide.marginInlineStart) + px(guide.width) -
-            (guide.boxSizing === "border-box" ? thickness : 0);
-        if (start < 0 || start + thickness > (x - origin) / scale) continue;
-        gradients.push(guideGradient(start, thickness, guide.borderInlineEndColor));
-    }
-    if (gradients.length) {
-        values.image = gradients.join(",");
+    const vault = editorInfoField && view.state.field(editorInfoField, false)?.app?.vault;
+    if (vault?.getConfig?.("showIndentGuide") !== false)
+        values.image = listGuideImage(owner, owner, origin, scale, (x - origin) / scale);
+    if (values.image !== "none") {
         values.left = ((origin - x) / scale - px(style.borderLeftWidth)) + "px";
         values.width = values.x;
     }
